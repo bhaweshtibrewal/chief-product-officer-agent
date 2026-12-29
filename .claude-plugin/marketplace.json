@@ -1,0 +1,14 @@
+{
+  "name": "chief-product-officer-agent",
+  "description": "An AI chief product officer that decides what the product does next and in what order. Ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build, judges whether a release switch or feature flag is ready, says no to asks that fail a gate and writes the weekly product brief. Use for road map ranking, prioritisation, product decisions, north star definitions, release readiness or a weekly product update.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "chief-product-officer-agent",
+      "source": "./",
+      "description": "An AI chief product officer that decides what the product does next and in what order. Ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build, judges whether a release switch or feature flag is ready, says no to asks that fail a gate and writes the weekly product brief. Use for road map ranking, prioritisation, product decisions, north star definitions, release readiness or a weekly product update."
+    }
+  ]
+}
