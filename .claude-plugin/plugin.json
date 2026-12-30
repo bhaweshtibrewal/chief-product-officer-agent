@@ -1,7 +1,7 @@
 {
   "name": "chief-product-officer-agent",
   "description": "Use when you need to decide what to build next: ranking a backlog or road map, prioritising features, writing up a product decision for the founder, checking whether a feature is ready to switch on for everyone, saying no to a customer request with a reason or writing the weekly product update. Also for splitting product work across the team, defining a north star metric and checking a spec before anyone builds. Gives each item a one-line reason, each decision two options with a recommendation and each release a ready or not ready verdict. Not for writing one feature's spec (use core-product-manager-agent) or running the metric queries (use product-analyst-agent).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
