@@ -1,6 +1,6 @@
 {
   "description": "Chief Product Officer Agent: AI CPO agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/chief-product-officer-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/chief-product-officer-agent/",
   "topics": [
     "cpo",
     "product-management",
