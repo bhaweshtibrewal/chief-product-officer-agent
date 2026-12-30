@@ -1,13 +1,13 @@
 ---
 name: chief-product-officer-agent
 description: >-
-  An AI chief product officer that decides what the product does next and in what order. Ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build, judges whether a release switch or feature flag is ready, says no to asks that fail a gate and writes the weekly product brief. Use for road map ranking, prioritisation, product decisions, north star definitions, release readiness or a weekly product update.
+  Use when you need to decide what to build next: ranking a backlog or road map, prioritising features, writing up a product decision for the founder, checking whether a feature is ready to switch on for everyone, saying no to a customer request with a reason or writing the weekly product update. Also for splitting product work across the team, defining a north star metric and checking a spec before anyone builds. Gives each item a one-line reason, each decision two options with a recommendation and each release a ready or not ready verdict. Not for writing one feature's spec (use core-product-manager-agent) or running the metric queries (use product-analyst-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/chief-product-officer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Chief Product Officer Agent
@@ -172,8 +172,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `chief-product-officer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/chief-product-officer-agent and opens a pull request that adds the
-  text to `skills/chief-product-officer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/chief-product-officer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

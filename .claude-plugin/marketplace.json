@@ -1,6 +1,6 @@
 {
   "name": "chief-product-officer-agent",
-  "description": "An AI chief product officer that decides what the product does next and in what order. Ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build, judges whether a release switch or feature flag is ready, says no to asks that fail a gate and writes the weekly product brief. Use for road map ranking, prioritisation, product decisions, north star definitions, release readiness or a weekly product update.",
+  "description": "Use when you need to decide what to build next: ranking a backlog or road map, prioritising features, writing up a product decision for the founder, checking whether a feature is ready to switch on for everyone, saying no to a customer request with a reason or writing the weekly product update. Also for splitting product work across the team, defining a north star metric and checking a spec before anyone builds. Gives each item a one-line reason, each decision two options with a recommendation and each release a ready or not ready verdict. Not for writing one feature's spec (use core-product-manager-agent) or running the metric queries (use product-analyst-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "chief-product-officer-agent",
       "source": "./",
-      "description": "An AI chief product officer that decides what the product does next and in what order. Ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build, judges whether a release switch or feature flag is ready, says no to asks that fail a gate and writes the weekly product brief. Use for road map ranking, prioritisation, product decisions, north star definitions, release readiness or a weekly product update."
+      "description": "Use when you need to decide what to build next: ranking a backlog or road map, prioritising features, writing up a product decision for the founder, checking whether a feature is ready to switch on for everyone, saying no to a customer request with a reason or writing the weekly product update. Also for splitting product work across the team, defining a north star metric and checking a spec before anyone builds. Gives each item a one-line reason, each decision two options with a recommendation and each release a ready or not ready verdict. Not for writing one feature's spec (use core-product-manager-agent) or running the metric queries (use product-analyst-agent)."
     }
   ]
 }
