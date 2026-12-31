@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-product-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-product-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -20,6 +20,20 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 </div>
 
 **Chief Product Officer Agent** is a free, open-source AI agent skill. It ranks the road map, writes decision cards, runs the spec-then-plan gate and judges release readiness. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+**"People keep asking for dark mode." Do they?** Paste your mails, call notes and cancellations. The agent copies one quote per
+row and a script looks each quote up in the original, counts accounts and not messages and adds up what they pay:
+
+```text
+$ python3 scripts/demand.py scripts/sample/evidence.csv --inbox scripts/sample/inbox --accounts scripts/sample/accounts.csv
+  Import a client list: 3 accounts, blocks sale, 29.00 a month from those who pay
+  Invoices in two currencies: 1 account, blocks use, 19.00 a month already lost
+  Dark mode: 1 account, blocks nothing
+  - row 12, Team roles: QUOTE NOT IN mails.txt: "we really need roles and permissions"
+```
+
+Shortened, from an invented inbox. A quote the agent made up is thrown out. The script does not see whether that account really
+said it or two spellings of one account.
 
 **Ten ideas, five free days, eleven users. What do you build?** Four plain answers per idea (who asked, what it blocks today, how many
 days, can you do it by hand) give one of four verdicts:
@@ -77,14 +91,15 @@ It turns a hopeful line in a spec into something a person can run and pass or fa
 
 The Chief Product Officer agent decides what the product does next and what it does not.
 
-1. **Ranking with few users.** Build, by hand first, ask first or drop, from four answers per idea.
-2. **A script for the list.** Reads a CSV, fills your week and says how much of the list nobody asked for.
-3. **Did they really ask?** A table that tells demand from politeness.
-4. **Ready words.** To ask for a commitment, to offer the hand version and to say no.
-5. **Decision cards.** Two options, a starred recommendation, evidence and the one place that changes.
-6. **Release readiness.** A checklist and a two-option verdict for each switch.
-7. **Road map ranking with data.** Gates first, then five questions in a fixed order.
-8. **For a team.** The spec gate, a plan with one owner per task and a weekly brief.
+1. **Evidence from your inbox.** Every quote looked up in the original, accounts counted, wishes set aside.
+2. **Ranking with few users.** Build, by hand first, ask first or drop, from four answers per idea.
+3. **A script for the list.** Reads a CSV, fills your week and says how much of the list nobody asked for.
+4. **Did they really ask?** A table that tells demand from politeness.
+5. **Ready words.** To ask for a commitment, to offer the hand version and to say no.
+6. **Decision cards.** Two options, a starred recommendation, evidence and the one place that changes.
+7. **Release readiness.** A checklist and a two-option verdict for each switch.
+8. **Road map ranking with data.** Gates first, then five questions in a fixed order.
+9. **For a team.** The spec gate, a plan with one owner per task and a weekly brief.
 
 It ranks the whole list and judges switches. A single spec and its acceptance belong to the Core Product Manager Agent.
 
@@ -127,7 +142,7 @@ variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/chief-product-officer-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/chief-product-officer-agent/SKILL.md` plus 8 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
 4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
@@ -136,11 +151,11 @@ variable names.
 
 From `SKILL.md`, word for word:
 
-- A wish is not demand. Count only people outside who tried and could not, or who said it twice without being asked.
+- A wish is not demand. Count accounts that tried and could not, or that said it on two days without being asked.
 - What stops someone from paying comes first. A legal duty or a leak between customers comes before that.
 - By hand before by code when three people can be served by hand.
-- Dropped is written down with the date and what would bring it back.
-- Never invent numbers, users or quotes. A number you do not have is `[DATA_NEEDED]`.
+- A quote is copied from a file and checked by the script. A quote that is not found does not count and is named.
+- A number you do not have is `[DATA_NEEDED]`.
 - Every recommendation says why, how sure you are and what would change it.
 - Shipped means a person used it in the live product. Tests alone do not count.
 

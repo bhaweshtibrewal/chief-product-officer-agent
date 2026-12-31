@@ -2,6 +2,14 @@
 
 All notable changes to Chief Product Officer are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- New: `scripts/demand.py` and `references/evidence-from-inbox.md`. Mails, call notes and cancellations become one row per quote. The
+  script finds each quote in the original file, counts accounts and not messages, sets polite wishes aside and adds up what the
+  waiting accounts pay. A quote that is not in the file is named and not counted.
+- Changed: `next_build.py` now says ASK FIRST, not BUILD, when one account would like something that stops nobody. It also reads
+  `cancelled` in the column `who`.
+
 ## v0.5.0
 
 - New: `references/ranking-with-few-users.md`. A rule for founders without data, ten filled rows, what counts as a real request and

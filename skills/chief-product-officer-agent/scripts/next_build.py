@@ -7,7 +7,7 @@ It reads one CSV and prints a verdict per idea: BUILD, BY HAND FIRST, ASK FIRST 
 
 Columns (any order, any case):
   item      the idea in a few words
-  who       who asked: paying, trial, free or nobody
+  who       who asked: paying, trial, free, cancelled or nobody
   asks      how many different accounts asked (empty counts as 1 when somebody asked)
   blocks    what it stops today: payment, sale, use or nothing
   days      your honest guess in working days
@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-WHO = {"paying": 3, "paid": 3, "customer": 3, "trial": 2, "free": 1, "user": 1, "nobody": 0, "none": 0, "me": 0, "us": 0, "no": 0, "": None}
+WHO = {"paying": 3, "paid": 3, "customer": 3, "cancelled": 2, "trial": 2, "free": 1, "user": 1, "nobody": 0, "none": 0, "me": 0, "us": 0, "no": 0, "": None}
 BLOCKS = {"payment": 4, "pay": 4, "sale": 3, "use": 2, "using": 2, "nothing": 0, "none": 0, "no": 0, "": 0}
 YES = {"yes": True, "y": True, "x": True, "true": True, "1": True, "no": False, "n": False, "false": False, "0": False, "": False}
 NEED = ("item", "who", "blocks", "days", "by_hand")
@@ -79,7 +79,7 @@ def parse(line: int, r: dict) -> tuple[dict | None, str]:
     hand, lost = YES.get(r.get("by_hand", "").lower()), YES.get(r.get("lost", "").lower())
     days, asks = number(r.get("days", "")), number(r["asks"]) if r.get("asks") else None
     name = r.get("item") or "(no name)"
-    for ok, col, allowed in ((who is not None, "who", "paying, trial, free or nobody"), (blocks is not None, "blocks", "payment, sale, use or nothing"),
+    for ok, col, allowed in ((who is not None, "who", "paying, trial, free, cancelled or nobody"), (blocks is not None, "blocks", "payment, sale, use or nothing"),
                              (hand is not None, "by_hand", "yes or no"), (lost is not None, "lost", "yes or no"),
                              (days is not None and days > 0, "days", "a number above 0"), (not r.get("asks") or asks is not None, "asks", "a number")):
         if not ok:
@@ -102,6 +102,8 @@ def verdict(i: dict) -> tuple[str, str]:
         return "BUILD", "a sale waits for it"
     if not i["who"]:
         return "ASK FIRST", "it blocks use, yet nobody said so. Watch one person do it first"
+    if not i["blocks"] and i["asks"] < 2:
+        return "ASK FIRST", "one account would like it and it stops nobody. Ask what they do today instead"
     return "BUILD", f"{i['asks']} account(s) asked and it is {'small' if i['days'] <= 2 else 'known work'}"
 
 

@@ -1,8 +1,42 @@
-# Worked example: ten ideas and five days, then a week with a team
+# Worked example: an inbox, ten ideas and a week with a team
 
 Invented companies, invented numbers.
 
-## Part 1: a founder alone, eleven users
+## Part 1: what the inbox says
+
+A founder with six accounts wants to build dark mode, "people keep asking". Eight mails, call notes and a cancellation go into a
+folder. The agent copies one quote per row and the script counts. Run inside `skills/chief-product-officer-agent/`:
+
+```text
+$ python3 scripts/demand.py scripts/sample/evidence.csv --inbox scripts/sample/inbox --accounts scripts/sample/accounts.csv
+REAL DEMAND (accounts, not messages)
+  Canadian cards: 1 account, blocks payment
+      "Our card is declined every time" (maple dental, 2026-03-10, mails.txt)
+  Import a client list: 3 accounts, blocks sale, 29.00 a month from those who pay
+      "We cannot start before our old customer list is in there." (harbour rentals, 2026-03-06, calls.txt)
+  Show who changed an invoice: 1 account, blocks use, 29.00 a month from those who pay
+      "Someone changed the price on number 88 and nobody knows who." (bright cafe, 2026-03-12, mails.txt)
+  Invoices in two currencies: 1 account, blocks use, 19.00 a month already lost
+      "I had to make the pound invoices in my old tool" (lind consulting, 2026-03-08, cancellations.txt)
+  Dark mode: 1 account, blocks nothing
+      "Dark mode would be so nice for the evenings." (oak and sons, 2026-03-05, mails.txt)
+      only a wish said twice. It blocks nobody
+NOBODY ASKED YET
+  Phone app: 1 counted message(s), a wish said once or a yes to your own question
+  Team roles: no quote that holds
+  Weekly summary: 1 counted message(s), a wish said once or a yes to your own question
+
+Read: 11 rows, 3 files. Not counted: 1.
+  - row 12, Team roles: QUOTE NOT IN mails.txt: "we really need roles and permissions"
+```
+
+**What it changes.** "People" is one person who wrote twice and is stopped by nothing. The list import has three accounts and two of
+them have not started to pay. Only one of the three wrote the word "import". One customer already left over the pound
+invoices. One row was made up: "we really need roles" stands in no mail, so team roles goes back to nobody. With `--out ideas.csv`
+the list goes on to `next_build.py`: Canadian cards and the change record this week, the import by hand tonight, dark mode ASK
+FIRST.
+
+## Part 2: ten ideas and five days, eleven users
 
 A founder builds an invoicing tool. Four accounts pay, seven are on trial. Ten ideas are on the list and five days are free. Run
 inside `skills/chief-product-officer-agent/`:
@@ -41,7 +75,7 @@ saved by one message.
 
 **What she says no to.** Dark mode, team roles and a phone app: 38 of 64 days. Each is written down with the date.
 
-## Part 2: one week at Company A, which has a team
+## Part 3: one week at Company A, which has a team
 
 Invented company, invented numbers. It shows one week from orientation to the brief.
 

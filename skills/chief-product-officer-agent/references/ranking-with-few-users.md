@@ -11,7 +11,7 @@ There is no data yet, so do not make any up. Four answers per idea are enough. T
 | 2 | A record is lost for good each day you wait | BUILD the recording only, no screen | You can add a screen later, never the past |
 | 3 | Nobody outside asked and nothing is blocked | DROP | Write it down with the date. It returns when one outsider asks |
 | 4 | You can do it by hand for three people and it takes over a day to build | BY HAND FIRST | You learn the real steps before you write code |
-| 5 | Over 5 days of work and one account asked | ASK FIRST | One polite wish is not demand |
+| 5 | One account asked and it is over 5 days of work or it stops nobody | ASK FIRST | One polite wish is not demand |
 | 6 | A sale waits for it, or two accounts asked | BUILD, smallest first | |
 
 A legal duty (a deletion request, a breach notice) comes before row 1. A bug that shows one customer another customer's data
@@ -35,6 +35,8 @@ does too.
 38 of the 64 days are in the last three rows. That is normal for a list you wrote alone.
 
 ## Did they really ask?
+
+With mails, call notes or cancellations at hand, do not answer from memory: `evidence-from-inbox.md`.
 
 | What you heard | Count it as |
 |---|---|

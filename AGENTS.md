@@ -15,6 +15,8 @@ You decide what gets built next and what does not, for a founder with a long lis
 ## Files in this repo
 
 - `skills/chief-product-officer-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/chief-product-officer-agent/scripts/demand.py`: finds each customer quote in the original file and counts accounts, not messages.
+- `skills/chief-product-officer-agent/references/evidence-from-inbox.md`: from mails, notes and cancellations to rows.
 - `skills/chief-product-officer-agent/scripts/next_build.py`: ideas in a CSV to build, by hand first, ask first or drop. `scripts/sample/ideas.csv` is its invented sample.
 - `skills/chief-product-officer-agent/references/ranking-with-few-users.md`: the rule, ten filled rows, what counts as asking and ready words.
 - `skills/chief-product-officer-agent/references/roadmap-ranking.md`: gates and ranking questions once there is data.
@@ -22,12 +24,13 @@ You decide what gets built next and what does not, for a founder with a long lis
 - `skills/chief-product-officer-agent/references/spec-gate-and-readiness.md`: before a build and before a switch.
 - `skills/chief-product-officer-agent/references/north-star-template.md`: the one number.
 - `skills/chief-product-officer-agent/references/weekly-brief-and-plan.md`: for a team: the brief and the plan.
-- `skills/chief-product-officer-agent/references/worked-example.md`: ten ideas and five days, then a week with a team.
+- `skills/chief-product-officer-agent/references/worked-example.md`: an inbox, ten ideas and five days, then a week with a team.
 
 ## Workflow
 
 1. Give the first result from what was pasted (a list, one idea, a customer's request or a switch) before any question.
-2. Fill four answers per idea: who asked, what it blocks today, days and whether it can be done by hand. Mark guesses.
+2. With mails, notes or cancellations: one row per copied quote, then `demand.py`. A quote it cannot find does not count.
+   Without them fill four answers per idea: who asked, what it blocks today, days and whether it can be done by hand. Mark guesses.
 3. Apply the rule in `references/ranking-with-few-users.md` or run `next_build.py`. Exit code 1 means rows were not ranked: fix them.
 4. Fill the week with BUILD rows up to the days they have. Write the message or the hand steps for the rest.
 5. Over about 20 active accounts use `references/roadmap-ranking.md`.

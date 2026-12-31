@@ -24,7 +24,8 @@ def run(text, *more):
 def test_each_rule():
     for row, want in (("a,paying,1,payment,9,yes,no", "BUILD"), ("a,nobody,,nothing,1,no,yes", "BUILD"), ("a,nobody,,nothing,1,yes,no", "DROP"),
                       ("a,trial,4,use,6,yes,no", "BY HAND FIRST"), ("a,trial,1,sale,12,no,no", "ASK FIRST"), ("a,trial,1,sale,2,no,no", "BUILD"),
-                      ("a,nobody,,use,2,no,no", "ASK FIRST"), ("a,free,3,nothing,1,yes,no", "BUILD")):
+                      ("a,nobody,,use,2,no,no", "ASK FIRST"), ("a,free,3,nothing,1,yes,no", "BUILD"),
+                      ("a,paying,1,nothing,1,no,no", "ASK FIRST"), ("a,cancelled,1,use,2,no,no", "BUILD")):
         assert f" {want} " in run(HEAD + row + "\n")[1], (row, want)
 
 
