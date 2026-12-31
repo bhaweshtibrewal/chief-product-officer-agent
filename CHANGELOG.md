@@ -2,6 +2,11 @@
 
 All notable changes to Chief Product Officer are listed here. Versions follow semantic versioning.
 
+## v0.6.2
+
+- Fixed: `demand.py` read `1.200` as 1.20 and `1200/year` as 1,200 a month and said nothing. `monthly` takes a plain sum for one month now, with or without a currency. Anything else is named under "Not counted". **If your accounts file holds such cells, the sums were wrong: write them as one month and run it again.**
+- Fixed: control codes, invisible characters and line breaks from a mail went to your screen.
+
 ## v0.6.1
 
 - Fixed: one wrong word in a quote made `demand.py` count the idea as asked by nobody, and `next_build.py` said DROP. A customer who had cancelled over it vanished. The idea says CHECK QUOTE now ("quote not found, look again") and stands on top until you settle it. The same goes for a row with a wrong date, kind or file name.

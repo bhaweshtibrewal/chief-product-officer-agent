@@ -44,7 +44,8 @@ python3 scripts/next_build.py ideas.csv --days 5
 `demand.py` looks for every quote in the file it is said to come from. A quote that is not there is not counted and is named. That
 catches an agent that made a sentence up and a person who remembers one. It then counts accounts and not messages, sets
 wishes and led answers aside and adds up what the waiting accounts pay each month. `accounts.csv` has `account`, `plan` and
-`monthly`: copy it from your payment page. Without it every account that asks counts as a trial.
+`monthly`: copy it from your payment page as a plain sum for one month, such as 1200 or 1,200.50. A yearly sum or 1.200 is named
+and not counted. Without it every account that asks counts as a trial.
 
 Exit code 1 means some rows were not counted. Fix or drop them, never reword a quote until it matches something else. For a quote
 that is not found the script prints the closest real sentence. An idea with no other quote goes on as `unchecked` and

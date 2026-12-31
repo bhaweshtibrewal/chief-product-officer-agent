@@ -134,3 +134,19 @@ def test_a_row_that_could_not_be_read_is_not_a_no():
     assert "DROP           Export" in rank(run(row() + row("never said this at all", kind="led", idea="Export"), out=True)[2])
     assert "CHECK QUOTE" not in rank(run(row() + row("never said this at all"), out=True)[2])
     assert "nothing like it there" in run(row() + row("purple bicycles fly north", idea="Export"))[1]
+
+
+# From an independent review on 31 December 2026.
+def test_money_that_can_mean_two_things_is_named_and_not_added():
+    for bad in ("€1.200", "1200/year", "1200 p.a.", "100 per seat", "-50", "about 100", "1.200 EUR a month", "1200 a year"):
+        assert dm.money(bad) is None, bad
+    for text, want in (("$1,234.50", 1234.5), ("1200", 1200), ("€ 49", 49), ("49 EUR", 49), ("49.90 €/month", 49.9), ("49/mo", 49), ("USD 30 per month", 30),
+                       ("Rs. 1,200", 1200), ("0", 0), ("12.5", 12.5), ("US$20 monthly", 20), ("1,200.500", 1200.5)):
+        assert dm.money(text) == want, (text, dm.money(text))
+    code, out, _ = run(row() + row(who="Beta"), accounts="account,plan,monthly\nAcme,paying,€1.200\nBeta,paying,1200/year\n")
+    assert code == 1 and "a month from those who pay" not in out and "€1.200" in out and "1200/year" in out
+
+
+def test_no_control_codes_on_the_screen():
+    code, out, _ = run(row("I gave up \x1b[2Jbecause\n the import", idea="Im\x1b[31mport‮"), mail="I gave up \x1b[2Jbecause\n the import is bad")
+    assert "\x1b" not in out and "‮" not in out and '"I gave up [2Jbecause the import"' in out, out

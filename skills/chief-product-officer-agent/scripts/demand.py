@@ -27,6 +27,7 @@ import datetime as dt
 import difflib
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 KINDS = ("tried", "left", "wish", "led", "own")
@@ -107,13 +108,23 @@ def key(account: str) -> str:
     return a if not m else (m[0] if m[2] in SHARED else m[2])
 
 
+def clean(text: str) -> str:
+    """Text from a mail on one line, without control codes and invisible characters."""
+    return " ".join("".join(c for c in text if c.isspace() or unicodedata.category(c) not in ("Cc", "Cf")).split())
+
+
 def shown(k: str) -> str:
     return k if "@" not in k else k[0] + "***@" + k.split("@")[1]
 
 
+CURRENCY = r"(?:(?:us|a|c|nz|s|hk)?[$\u20ac\u00a3\u00a5\u20b9\u20a9\u20aa\u20ba\u20bd\u20b4\u20ab\u20b1\u0e3f]|usd|eur|euros?|gbp|inr|rs\.?|aud|cad|nzd|sgd|hkd|chf|sek|nok|dkk|kr\.?|pln|z\u0142|czk|jpy|cny|brl|r\$|mxn|zar|aed|dollars?|pounds?|rupees?)"
+MONTH = r"(?:(?:/|per|a|an|every)\s*(?:month|mo|mth|m)\.?|monthly|p\.?m\.?)"
+
+
 def money(text: str) -> float | None:
-    m = re.fullmatch(r"\D{0,4}?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\D{0,8}", text.strip())
-    return float(m[1].replace(",", "")) if m else None
+    """A sum per month. None when it could mean something else: 1.200 is 1200 in Berlin and 1.2 in Boston, 1200/year is no month."""
+    m = re.fullmatch(rf"{CURRENCY}?\s*(\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*{CURRENCY}?\s*{MONTH}?", text.strip().casefold())
+    return float(m[1].replace(",", "")) if m and not re.fullmatch(r"\d{1,3}\.\d{3}", m[1]) else None
 
 
 def load_accounts(path: str | None) -> tuple[dict, list[str]]:
@@ -121,7 +132,7 @@ def load_accounts(path: str | None) -> tuple[dict, list[str]]:
     for r in table(path, ("account", "plan")) if path else []:
         plan, paid = r["plan"].casefold(), money(r["monthly"]) if r.get("monthly") else 0.0
         if plan not in PLANS or paid is None:
-            bad.append(f"accounts, {shown(key(r['account']))}: plan \"{r['plan']}\", monthly \"{r.get('monthly', '')}\" cannot be read")
+            bad.append(f"accounts, {shown(key(r['account']))}: plan \"{r['plan']}\", monthly \"{r.get('monthly', '')}\" cannot be read. monthly takes a plain sum for one month, such as 1200 or 1,200.50")
             continue
         out[key(r["account"])] = (plan, paid)
     return out, bad
@@ -133,7 +144,7 @@ def collect(rows: list[dict], inbox: Path) -> tuple[dict, list[str], set[str], i
         raise Stop(f"No text files in {inbox}. Export the mails and notes as .txt, .md, .eml or .csv.")
     texts, ideas, bad, used = {}, {}, [], set()
     for n, r in enumerate(rows, 2):
-        idea = ideas.setdefault(" ".join(r["idea"].split()), {"seen": [], "days": "", "by_hand": "", "lost": "", "open": 0})
+        idea = ideas.setdefault(clean(r["idea"]), {"seen": [], "days": "", "by_hand": "", "lost": "", "open": 0})
         for c in ("days", "by_hand", "lost"):
             if r.get(c) and idea[c] and r[c] != idea[c]:
                 bad.append(f"row {n}: {c} is \"{r[c]}\" here and \"{idea[c]}\" above. The first one stays")
@@ -217,38 +228,39 @@ def main(argv=None) -> int:
         if not any(i["messages"] for i in ranked):
             raise Stop("No quote could be counted. " + "; ".join(bad[:5]))
     except Stop as e:
-        print(f"NOTHING COUNTED. {e}")
+        print(clean(f"NOTHING COUNTED. {e}"))
         return 2
-    print("REAL DEMAND (accounts, not messages)")
+    say = lambda text: print("\n".join(re.match(r" *", line)[0] + clean(line) for line in text.split("\n")))
+    say("REAL DEMAND (accounts, not messages)")
     for i in ranked:
         if not i["asks"]:
             continue
         cash = "".join(f", {i[k]:,.2f} a month {w}" for k, w in (("paid", "from those who pay"), ("gone", "already lost")) if i[k])
-        print(f"  {i['item']}: {i['asks']} account{'s' * (i['asks'] != 1)}, blocks {i['blocks']}{cash}")
-        print(f"      \"{i['best']['quote']}\" ({shown(i['best']['who'])}, {i['best']['day']}, {i['best']['file']})")
+        say(f"  {i['item']}: {i['asks']} account{'s' * (i['asks'] != 1)}, blocks {i['blocks']}{cash}")
+        say(f"      \"{clean(i['best']['quote'])}\" ({shown(i['best']['who'])}, {i['best']['day']}, {i['best']['file']})")
         if i["twice"] and i["asks"] == i["twice"]:
-            print("      only a wish said twice. It blocks nobody")
+            say("      only a wish said twice. It blocks nobody")
     again = [i for i in ranked if i["who"] == "unchecked"]
     if again:
-        print("LOOK AGAIN, a quote was not found or its row not counted. This is not a no\n" + "\n".join(f"  {i['item']}" for i in again))
+        say("LOOK AGAIN, a quote was not found or its row not counted. This is not a no\n" + "\n".join(f"  {i['item']}" for i in again))
     quiet = [i for i in ranked if i["who"] == "nobody"]
     if quiet:
-        print("NOBODY ASKED YET\n" + "\n".join(f"  {i['item']}: {i['messages']} counted message(s), a wish said once or a yes to your own question" if i["messages"] else f"  {i['item']}: no quote that holds" for i in quiet))
+        say("NOBODY ASKED YET\n" + "\n".join(f"  {i['item']}: {i['messages']} counted message(s), a wish said once or a yes to your own question" if i["messages"] else f"  {i['item']}: no quote that holds" for i in quiet))
     guess = sum(i["guess"] for i in ranked)
     if guess:
-        print(f"PLAN NOT KNOWN for {guess} asking account(s): counted as trial. Add them to --accounts.")
+        say(f"PLAN NOT KNOWN for {guess} asking account(s): counted as trial. Add them to --accounts.")
     if unused:
-        print(f"NO ROW FROM {len(unused)} FILE(S), read them again: {', '.join(sorted(unused)[:8])}")
-    print(f"\nRead: {len(rows)} rows, {nfiles} files. Not counted: {len(bad)}.")
+        say(f"NO ROW FROM {len(unused)} FILE(S), read them again: {clean(', '.join(sorted(unused)[:8]))}")
+    say(f"\nRead: {len(rows)} rows, {nfiles} files. Not counted: {len(bad)}.")
     for b in bad:
-        print(f"  - {b}")
+        say(f"  - {clean(b)}")
     if a.out:
         with open(a.out, "x", encoding="utf-8", newline="") as f:
             w = csv.writer(f)
             w.writerow(["item", "who", "asks", "blocks", "days", "by_hand", "lost"])
             w.writerows([[i["item"], i["who"], i["asks"], i["blocks"], i["days"], i["by_hand"], i["lost"]] for i in ranked])
         empty = [i["item"] for i in ranked if not i["days"]]
-        print(f"Wrote {a.out}." + (f" Fill days for: {', '.join(empty)}." if empty else " Next: next_build.py on it."))
+        say(f"Wrote {a.out}." + (f" Fill days for: {', '.join(empty)}." if empty else " Next: next_build.py on it."))
     return 1 if bad else 0
 
 
