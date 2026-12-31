@@ -2,6 +2,11 @@
 
 All notable changes to Chief Product Officer are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+- Fixed: one wrong word in a quote made `demand.py` count the idea as asked by nobody, and `next_build.py` said DROP. A customer who had cancelled over it vanished. The idea says CHECK QUOTE now ("quote not found, look again") and stands on top until you settle it. The same goes for a row with a wrong date, kind or file name.
+- New: for a quote that is not found the script prints the closest real sentence. `ideas.csv` can hold `unchecked` in the column `who`.
+
 ## v0.6.0
 
 - New: `scripts/demand.py` and `references/evidence-from-inbox.md`. Mails, call notes and cancellations become one row per quote. The

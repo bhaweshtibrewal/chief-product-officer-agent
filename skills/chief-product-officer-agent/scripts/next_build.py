@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """What to build next when you have few users and no data. Python standard library only.
 
-It reads one CSV and prints a verdict per idea: BUILD, BY HAND FIRST, ASK FIRST or DROP. It writes nothing. No network.
+It reads one CSV and prints a verdict per idea: CHECK QUOTE, BUILD, BY HAND FIRST, ASK FIRST or DROP. It writes nothing. No network.
 
     python3 next_build.py ideas.csv --days 5
 
 Columns (any order, any case):
   item      the idea in a few words
-  who       who asked: paying, trial, free, cancelled or nobody
+  who       who asked: paying, trial, free, cancelled or nobody. demand.py writes unchecked when a quote was not found
   asks      how many different accounts asked (empty counts as 1 when somebody asked)
   blocks    what it stops today: payment, sale, use or nothing
   days      your honest guess in working days
@@ -26,7 +26,8 @@ import re
 import sys
 from pathlib import Path
 
-WHO = {"paying": 3, "paid": 3, "customer": 3, "cancelled": 2, "trial": 2, "free": 1, "user": 1, "nobody": 0, "none": 0, "me": 0, "us": 0, "no": 0, "": None}
+UNCHECKED = 0.5  # somebody may have asked: neither a yes nor a no
+WHO = {"paying": 3, "paid": 3, "customer": 3, "cancelled": 2, "trial": 2, "free": 1, "user": 1, "nobody": 0, "none": 0, "me": 0, "us": 0, "no": 0, "unchecked": UNCHECKED, "": None}
 BLOCKS = {"payment": 4, "pay": 4, "sale": 3, "use": 2, "using": 2, "nothing": 0, "none": 0, "no": 0, "": 0}
 YES = {"yes": True, "y": True, "x": True, "true": True, "1": True, "no": False, "n": False, "false": False, "0": False, "": False}
 NEED = ("item", "who", "blocks", "days", "by_hand")
@@ -88,6 +89,8 @@ def parse(line: int, r: dict) -> tuple[dict | None, str]:
 
 
 def verdict(i: dict) -> tuple[str, str]:
+    if i["who"] == UNCHECKED:
+        return "CHECK QUOTE", "quote not found, look again. Copy it from the original, or delete the row when nobody said it. Then count again"
     if i["blocks"] == 4:
         return "BUILD", "someone who wants to pay cannot"
     if i["lost"]:
@@ -108,7 +111,7 @@ def verdict(i: dict) -> tuple[str, str]:
 
 
 def rank(ideas: list[dict]) -> list[dict]:
-    order = {"BUILD": 0, "BY HAND FIRST": 1, "ASK FIRST": 2, "DROP": 3}
+    order = {"CHECK QUOTE": -1, "BUILD": 0, "BY HAND FIRST": 1, "ASK FIRST": 2, "DROP": 3}
     for i in ideas:
         i["verdict"], i["why"] = verdict(i)
     return sorted(ideas, key=lambda i: (order[i["verdict"]], -i["blocks"], not i["lost"], -i["who"], -i["asks"], i["days"], i["item"]))

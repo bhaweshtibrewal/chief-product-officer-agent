@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-product-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-product-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -29,14 +29,15 @@ $ python3 scripts/demand.py scripts/sample/evidence.csv --inbox scripts/sample/i
   Import a client list: 3 accounts, blocks sale, 29.00 a month from those who pay
   Invoices in two currencies: 1 account, blocks use, 19.00 a month already lost
   Dark mode: 1 account, blocks nothing
-  - row 12, Team roles: QUOTE NOT IN mails.txt: "we really need roles and permissions"
+  - row 12, Team roles: QUOTE NOT IN mails.txt: "we really need roles and permissions". There is nothing like it there
 ```
 
-Shortened, from an invented inbox. A quote the agent made up is thrown out. The script does not see whether that account really
+Shortened, from an invented inbox. A quote that is not in the file does not count. With one wrong word in it you see the real sentence
+and the idea says CHECK QUOTE until you settle it, never DROP. The script does not see whether that account really
 said it or two spellings of one account.
 
 **Ten ideas, five free days, eleven users. What do you build?** Four plain answers per idea (who asked, what it blocks today, how many
-days, can you do it by hand) give one of four verdicts:
+days, can you do it by hand) give a verdict:
 
 ```text
 $ python3 scripts/next_build.py scripts/sample/ideas.csv --days 5

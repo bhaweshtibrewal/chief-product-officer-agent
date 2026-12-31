@@ -7,6 +7,7 @@ There is no data yet, so do not make any up. Four answers per idea are enough. T
 
 | # | If | Then | Because |
 |---|---|---|---|
+| 0 | A quote for it was not found in the original | CHECK QUOTE | One wrong word is not a no. Copy it again, or delete the row |
 | 1 | Someone who wants to pay cannot | BUILD today | Nothing else on the list earns more |
 | 2 | A record is lost for good each day you wait | BUILD the recording only, no screen | You can add a screen later, never the past |
 | 3 | Nobody outside asked and nothing is blocked | DROP | Write it down with the date. It returns when one outsider asks |

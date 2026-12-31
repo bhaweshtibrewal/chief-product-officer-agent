@@ -96,3 +96,41 @@ def test_worked_example_shows_what_the_script_prints():
     with contextlib.redirect_stdout(buf):
         assert dm.main([str(s / "evidence.csv"), "--inbox", str(s / "inbox"), "--accounts", str(s / "accounts.csv")]) == 1
     assert buf.getvalue().strip() in (ROOT / "references/worked-example.md").read_text()
+
+
+def rank(ideas):
+    """What next_build.py says to the file that --out wrote."""
+    spec2 = importlib.util.spec_from_file_location("next_build", ROOT / "scripts/next_build.py")
+    nb = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(nb)
+    with tempfile.TemporaryDirectory() as t:
+        p = pathlib.Path(t, "o.csv")
+        with open(p, "w", newline="") as f:
+            w = csv.DictWriter(f, ideas[0].keys())
+            w.writeheader()
+            w.writerows(ideas)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            nb.main([str(p)])
+        return buf.getvalue()
+
+
+def test_a_misquoted_line_is_never_dropped():
+    """A blind reader of 2026-12-31: a customer who cancelled over export time-outs ended as DROP because of one changed verb."""
+    mail = MAIL + "We cancel today, the export ran into a time-out three times this week.\n"
+    bad = row("We cancelled today, the export ran into a time-out three times", who="Lind", kind="left", idea="Export")
+    code, out, ideas = run(row() + bad, mail=mail, out=True)
+    assert code == 1 and 'Closest there: "We cancel today, the export ran into a time-out three times this week."' in out, out
+    assert "LOOK AGAIN" in out and "NOBODY ASKED" not in out, out
+    text = rank(ideas)
+    assert " 1. CHECK QUOTE    Export (3 d)" in text and "quote not found, look again" in text and "DROP" not in text, text
+    assert "0 of them for things nobody asked for" in text, text
+
+
+def test_a_row_that_could_not_be_read_is_not_a_no():
+    for bad in (row(day="1/3/26", idea="Export"), row(kind="maybe", idea="Export"), row(f="gone.txt", idea="Export")):
+        assert "CHECK QUOTE    Export" in rank(run(row() + bad, out=True)[2]), bad
+    # a yes to your own question never counts, found or not. A found quote of somebody else decides alone
+    assert "DROP           Export" in rank(run(row() + row("never said this at all", kind="led", idea="Export"), out=True)[2])
+    assert "CHECK QUOTE" not in rank(run(row() + row("never said this at all"), out=True)[2])
+    assert "nothing like it there" in run(row() + row("purple bicycles fly north", idea="Export"))[1]

@@ -21,18 +21,20 @@ REAL DEMAND (accounts, not messages)
   Dark mode: 1 account, blocks nothing
       "Dark mode would be so nice for the evenings." (oak and sons, 2026-03-05, mails.txt)
       only a wish said twice. It blocks nobody
+LOOK AGAIN, a quote was not found or its row not counted. This is not a no
+  Team roles
 NOBODY ASKED YET
   Phone app: 1 counted message(s), a wish said once or a yes to your own question
-  Team roles: no quote that holds
   Weekly summary: 1 counted message(s), a wish said once or a yes to your own question
 
 Read: 11 rows, 3 files. Not counted: 1.
-  - row 12, Team roles: QUOTE NOT IN mails.txt: "we really need roles and permissions"
+  - row 12, Team roles: QUOTE NOT IN mails.txt: "we really need roles and permissions". There is nothing like it there
 ```
 
 **What it changes.** "People" is one person who wrote twice and is stopped by nothing. The list import has three accounts and two of
 them have not started to pay. Only one of the three wrote the word "import". One customer already left over the pound
-invoices. One row was made up: "we really need roles" stands in no mail, so team roles goes back to nobody. With `--out ideas.csv`
+invoices. One row was made up: "we really need roles" stands in no mail and nothing like it does. The agent deletes the row and team
+roles goes back to nobody. With one wrong word in a true quote the script shows the real sentence instead. With `--out ideas.csv`
 the list goes on to `next_build.py`: Canadian cards and the change record this week, the import by hand tonight, dark mode ASK
 FIRST.
 

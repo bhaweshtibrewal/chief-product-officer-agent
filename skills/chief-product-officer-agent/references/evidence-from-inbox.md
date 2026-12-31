@@ -46,7 +46,9 @@ catches an agent that made a sentence up and a person who remembers one. It then
 wishes and led answers aside and adds up what the waiting accounts pay each month. `accounts.csv` has `account`, `plan` and
 `monthly`: copy it from your payment page. Without it every account that asks counts as a trial.
 
-Exit code 1 means some rows were not counted. Fix or drop them, never reword a quote until it matches something else.
+Exit code 1 means some rows were not counted. Fix or drop them, never reword a quote until it matches something else. For a quote
+that is not found the script prints the closest real sentence. An idea with no other quote goes on as `unchecked` and
+`next_build.py` says CHECK QUOTE: copy the line again, or delete the row when nobody said it. It is not a no.
 
 **It does not see** whether that account really said the quote, two spellings of one account, irony and the people who left
 without a word. For those send one line: "You stopped using it on <date>. What were you trying to do that day?"

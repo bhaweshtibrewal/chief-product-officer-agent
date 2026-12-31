@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import difflib
 import re
 import sys
 from pathlib import Path
@@ -88,6 +89,17 @@ def found(quote: str, text: str) -> bool:
     return bool(parts)
 
 
+def closest(quote: str, raw: str) -> str:
+    """The sentence of the file that holds most words of the quote in their order, when it holds six of ten."""
+    want, best, share = fold(quote).split(), "", 0.6
+    raw = re.sub(r"(?m)^[ \t]*(?:>[ \t]?)+", "", raw)
+    for s in re.split(r"(?<=[.!?])\s+|\n\s*\n", raw):
+        got = sum(b.size for b in difflib.SequenceMatcher(None, want, fold(s).split(), autojunk=False).get_matching_blocks()) / len(want)
+        if got >= share and (got > share or not best):
+            best, share = " ".join("".join(c for c in s if c.isprintable() or c.isspace()).split()), got
+    return best if len(best) <= 200 else best[:200] + "..."
+
+
 def key(account: str) -> str:
     """Two people at one company are one account. Two people at a mail provider are not."""
     a = " ".join(account.casefold().split())
@@ -121,7 +133,7 @@ def collect(rows: list[dict], inbox: Path) -> tuple[dict, list[str], set[str], i
         raise Stop(f"No text files in {inbox}. Export the mails and notes as .txt, .md, .eml or .csv.")
     texts, ideas, bad, used = {}, {}, [], set()
     for n, r in enumerate(rows, 2):
-        idea = ideas.setdefault(" ".join(r["idea"].split()), {"seen": [], "days": "", "by_hand": "", "lost": ""})
+        idea = ideas.setdefault(" ".join(r["idea"].split()), {"seen": [], "days": "", "by_hand": "", "lost": "", "open": 0})
         for c in ("days", "by_hand", "lost"):
             if r.get(c) and idea[c] and r[c] != idea[c]:
                 bad.append(f"row {n}: {c} is \"{r[c]}\" here and \"{idea[c]}\" above. The first one stays")
@@ -152,8 +164,10 @@ def collect(rows: list[dict], inbox: Path) -> tuple[dict, list[str], set[str], i
                 if len(fold(r["quote"]).split()) < 3:
                     why = "the quote is under three words. Copy more of it"
                 elif not found(r["quote"], texts[r["file"]]):
-                    why = f"QUOTE NOT IN {r['file']}: \"{r['quote'][:60]}\""
+                    near = closest(r["quote"], decode(files[r["file"]]))
+                    why = f"QUOTE NOT IN {r['file']}: \"{r['quote'][:60]}\". " + (f"Closest there: \"{near}\"" if near else "There is nothing like it there")
         if why:
+            idea["open"] += kind != "led"
             bad.append(f"row {n}, {r['idea']}: {why}")
             continue
         used.add(r["file"])
@@ -175,7 +189,7 @@ def judge(ideas: dict, accounts: dict) -> list[dict]:
         plans = [accounts[w][0] for w in real if w in accounts]
         counted = [s for s in i["seen"] if s["who"] in real and s["kind"] != "led"]
         best = max(counted, key=lambda s: (s["kind"] in ("tried", "left"), BLOCKS[s["blocks"]]), default=None)
-        out.append({"item": name, "asks": len(real), "messages": len(i["seen"]), "who": max(plans, key=PLANS.get) if plans else ("trial" if real else "nobody"),
+        out.append({"item": name, "asks": len(real), "messages": len(i["seen"]), "who": max(plans, key=PLANS.get) if plans else ("trial" if real else "unchecked" if i["open"] else "nobody"),
                     "guess": len([w for w in real if w not in accounts]), "blocks": (best["blocks"] or "nothing") if best else "nothing", "best": best, "twice": len(twice - hard),
                     "paid": sum(accounts[w][1] for w in real if w in accounts and accounts[w][0] == "paying"),
                     "gone": sum(accounts[w][1] for w in real if w in accounts and accounts[w][0] == "cancelled"),
@@ -214,7 +228,10 @@ def main(argv=None) -> int:
         print(f"      \"{i['best']['quote']}\" ({shown(i['best']['who'])}, {i['best']['day']}, {i['best']['file']})")
         if i["twice"] and i["asks"] == i["twice"]:
             print("      only a wish said twice. It blocks nobody")
-    quiet = [i for i in ranked if not i["asks"]]
+    again = [i for i in ranked if i["who"] == "unchecked"]
+    if again:
+        print("LOOK AGAIN, a quote was not found or its row not counted. This is not a no\n" + "\n".join(f"  {i['item']}" for i in again))
+    quiet = [i for i in ranked if i["who"] == "nobody"]
     if quiet:
         print("NOBODY ASKED YET\n" + "\n".join(f"  {i['item']}: {i['messages']} counted message(s), a wish said once or a yes to your own question" if i["messages"] else f"  {i['item']}: no quote that holds" for i in quiet))
     guess = sum(i["guess"] for i in ranked)

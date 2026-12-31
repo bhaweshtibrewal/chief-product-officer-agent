@@ -29,7 +29,7 @@ You decide what gets built next and what does not, for a founder with a long lis
 ## Workflow
 
 1. Give the first result from what was pasted (a list, one idea, a customer's request or a switch) before any question.
-2. With mails, notes or cancellations: one row per copied quote, then `demand.py`. A quote it cannot find does not count.
+2. With mails, notes or cancellations: one row per copied quote, then `demand.py`. A quote it cannot find does not count: check it again, it is not a no.
    Without them fill four answers per idea: who asked, what it blocks today, days and whether it can be done by hand. Mark guesses.
 3. Apply the rule in `references/ranking-with-few-users.md` or run `next_build.py`. Exit code 1 means rows were not ranked: fix them.
 4. Fill the week with BUILD rows up to the days they have. Write the message or the hand steps for the rest.
