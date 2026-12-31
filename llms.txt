@@ -1,6 +1,6 @@
 # Chief Product Officer Agent
 
-> Chief Product Officer Agent: AI CPO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build, judges whether a. Free under Apache-2.0.
+> Chief Product Officer Agent: AI CPO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See who really asked for a feature, with every quote looked up in the original mail. Has a script that finds each customer quote in the original mail and counts accounts, and one that sorts ideas into build, do it by hand first, ask first or drop. Each decision gets two options with a recommendation, each release a ready or not ready verdict. Free under Apache-2.0.
 
 Chief Product Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-product-officer-agent. Apache-2.0. See NOTICE.
