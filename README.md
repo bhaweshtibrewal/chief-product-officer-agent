@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Chief Product Officer Agent: Rank the road map and judge release readiness. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Chief Product Officer Agent: See who really asked for a feature, with every quote looked up in the original mail. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Chief Product Officer Agent: AI CPO agent
 
-<h3>The product chief that turns open questions into answers you can give in one line.</h3>
+<h3>See who really asked for a feature, with every quote looked up in the original mail.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: two open product questions, each with options and a pick, then the founder's one-line answer." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of demand.py: five requests with the accounts behind them, then a quote about team roles that is not in the mail it was said to come from." width="100%"></picture></p>
 
 </div>
 
@@ -53,11 +53,11 @@ guess of days is right or whether the person who asked would pay. Run it inside 
 
 ## What it does
 
-<h3>A road map with reasons</h3>
+<h3>Ten ideas, five free days</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A road map with reasons: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="Ten ideas, five free days: a captured run" width="470">
 
-Every item carries the one reason it sits where it does, so the order can be argued with.
+Four plain answers per idea give a verdict: build, do it by hand first, ask first or drop.
 
 <br clear="all">
 
@@ -103,6 +103,21 @@ The Chief Product Officer agent decides what the product does next and what it d
 9. **For a team.** The spec gate, a plan with one owner per task and a weekly brief.
 
 It ranks the whole list and judges switches. A single spec and its acceptance belong to the Core Product Manager Agent.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/chief-product-officer-agent
+cd chief-product-officer-agent/skills/chief-product-officer-agent
+python3 scripts/demand.py scripts/sample/evidence.csv --inbox scripts/sample/inbox --accounts scripts/sample/accounts.csv | grep -v '^      '
+python3 scripts/next_build.py scripts/sample/ideas.csv --days 5 | grep -E '^ (1|5|7|8)|^Read'
+```
 
 </details>
 
