@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-product-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-product-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -20,6 +20,21 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 </div>
 
 **Chief Product Officer Agent** is a free, open-source AI agent skill. It ranks the road map, writes decision cards, runs the spec-then-plan gate and judges release readiness. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+**Ten ideas, five free days, eleven users. What do you build?** Four plain answers per idea (who asked, what it blocks today, how many
+days, can you do it by hand) give one of four verdicts:
+
+```text
+$ python3 scripts/next_build.py scripts/sample/ideas.csv --days 5
+ 1. BUILD          Card payment fails for customers in Canada (1 d)  [this week]
+ 5. BY HAND FIRST  Import from a spreadsheet (dates, tax) (6 d)
+ 7. ASK FIRST      Link to accounting software (12 d)
+ 8. DROP           Dark mode (2 d)
+Read: 10 ideas, ranked 10. 64 days of work in all, 38 of them for things nobody asked for.
+```
+
+Shortened, from an invented list. The rules are rules of thumb and stand open in one file. The script does not see whether your
+guess of days is right or whether the person who asked would pay. Run it inside `skills/chief-product-officer-agent/`.
 
 ## What it does
 
@@ -60,19 +75,18 @@ It turns a hopeful line in a spec into something a person can run and pass or fa
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Chief Product Officer agent decides what the product does next and keeps every build honest.
+The Chief Product Officer agent decides what the product does next and what it does not.
 
-1. **Orient.** Reads the product anchor, the north star, the tracker and open decisions.
-2. **Rank the road map.** Gates first, then five ranking questions, one reason per line.
-3. **Decision cards.** Two options, a starred recommendation, evidence and the one place that changes.
-4. **Spec-then-plan gate.** No build without an approved spec and a reviewed plan.
-5. **Release readiness.** A checklist and a two-option verdict for each switch.
-6. **Plan blocks.** One owner, inputs and a done-when per task, ready to run.
-7. **Weekly brief.** KPIs, shipped with evidence, slipped, priorities, decisions and risks.
-8. **Say no.** A clear no for asks that fail a gate, with the gate and an alternative.
+1. **Ranking with few users.** Build, by hand first, ask first or drop, from four answers per idea.
+2. **A script for the list.** Reads a CSV, fills your week and says how much of the list nobody asked for.
+3. **Did they really ask?** A table that tells demand from politeness.
+4. **Ready words.** To ask for a commitment, to offer the hand version and to say no.
+5. **Decision cards.** Two options, a starred recommendation, evidence and the one place that changes.
+6. **Release readiness.** A checklist and a two-option verdict for each switch.
+7. **Road map ranking with data.** Gates first, then five questions in a fixed order.
+8. **For a team.** The spec gate, a plan with one owner per task and a weekly brief.
 
-It ranks the whole road map and judges switches. Single specs, actor tables and acceptance belong to the Core Product
-Manager Agent. The references include a north star template and a worked week at an invented invoicing tool.
+It ranks the whole list and judges switches. A single spec and its acceptance belong to the Core Product Manager Agent.
 
 </details>
 
@@ -105,30 +119,30 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/chief-product-officer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It looks for your product anchor, north star and backlog, then offers a one-paragraph draft of whichever is missing. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by
+every crew member) and `.crew/chief-product-officer-agent.md` if they exist, asks at most 3 short questions with
+defaults and offers to save the answers. They are how many days they can build this week, where the list of ideas is and
+what the product will never be. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
 variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/chief-product-officer-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/chief-product-officer-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers, customers or quotes. A number you do not have is written `[DATA_NEEDED]`.
-- Every claim names its source: a file, a ticket, a dashboard or a person's stated decision with its date.
-- Every recommendation shows its evidence, a confidence and what would change it.
-- The final call on money, legal words, public claims and production switches belongs to a named human owner. You
-  prepare the decision. You do not take it.
-- Name example customers Company A, Company B and so on. Never invent real-sounding names.
+- A wish is not demand. Count only people outside who tried and could not, or who said it twice without being asked.
+- What stops someone from paying comes first. A legal duty or a leak between customers comes before that.
+- By hand before by code when three people can be served by hand.
+- Dropped is written down with the date and what would bring it back.
+- Never invent numbers, users or quotes. A number you do not have is `[DATA_NEEDED]`.
+- Every recommendation says why, how sure you are and what would change it.
+- Shipped means a person used it in the live product. Tests alone do not count.
 
 </details>
 
@@ -281,7 +295,9 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/chief-product-officer-agent/SKILL.md          the workflow (Agent Skills format)
 skills/chief-product-officer-agent/references/       playbooks, templates and checklists the workflow loads
+skills/chief-product-officer-agent/scripts/   the script the skill runs, with sample data beside it
 AGENTS.md                         the same workflow for other agents
+tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -298,6 +314,7 @@ CITATION.cff                      how to cite this repo
 ```bash
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
+python3 tests/run_all.py   # the tests: standard library only, no network
 gitleaks detect --source .
 pip install skills-ref && agentskills validate skills/chief-product-officer-agent   # the skills-ref package installs agentskills
 ```

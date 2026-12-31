@@ -2,6 +2,14 @@
 
 All notable changes to Chief Product Officer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `references/ranking-with-few-users.md`. A rule for founders without data, ten filled rows, what counts as a real request and
+  ready words for "ask first", "by hand" and "no".
+- New: `scripts/next_build.py` applies the rule to a CSV and fills the week. A row it cannot read is named, never ranked as free work.
+- Changed: a founder alone is the default. The gates and briefs for a team are in the references.
+- `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

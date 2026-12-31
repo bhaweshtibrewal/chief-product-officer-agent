@@ -5,7 +5,7 @@
 Chief Product Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-product-officer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -25,6 +25,8 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [spec-gate-and-readiness.md](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/references/spec-gate-and-readiness.md): reference the skill loads on demand
 - [weekly-brief-and-plan.md](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/references/weekly-brief-and-plan.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/references/worked-example.md): reference the skill loads on demand
+- [next_build.py](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/scripts/next_build.py): standard-library script the skill runs
+- [ranking-with-few-users.md](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/references/ranking-with-few-users.md): reference the skill loads on demand
 
 ## Install
 
