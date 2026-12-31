@@ -2,6 +2,12 @@
 
 All notable changes to Chief Product Officer are listed here. Versions follow semantic versioning.
 
+## v0.6.3
+
+- The page has a new title: "Chief Product Officer: build what customers really asked for". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.6.2
 
 - Fixed: `demand.py` read `1.200` as 1.20 and `1200/year` as 1,200 a month and said nothing. `monthly` takes a plain sum for one month now, with or without a currency. Anything else is named under "Not counted". **If your accounts file holds such cells, the sums were wrong: write them as one month and run it again.**
